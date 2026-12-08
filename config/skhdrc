@@ -1,0 +1,5 @@
+# >>> modo-bar >>>
+# Cmd+Esc → dormir el Mac. No ejecuta sudo: solo toca la señal que el watcher del
+# Modo Bar (io.github.holasoydani.modo-bar) detecta y procesa con privilegios.
+cmd - escape : /usr/bin/touch __HOME__/.zzz-request
+# <<< modo-bar <<<

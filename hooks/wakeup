@@ -1,0 +1,8 @@
+#!/bin/bash
+# sleepwatcher dispara este hook al despertar. Rearma bar mode SOLO si el usuario está
+# activo (acaba de tocar teclado/ratón = despertó el Mac de verdad), nunca en dark wakes
+# de mantenimiento, para que el Mac se mantenga dormido tras un zzz hasta que el usuario vuelva.
+if [ -f "$HOME/.bar-mode-active" ]; then
+  IDLE=$(/usr/sbin/ioreg -c IOHIDSystem | /usr/bin/awk -F'= ' '/HIDIdleTime/{print int($2/1000000000); exit}')
+  [ "${IDLE:-999}" -lt 4 ] && /usr/bin/sudo /usr/bin/pmset -a disablesleep 1
+fi
